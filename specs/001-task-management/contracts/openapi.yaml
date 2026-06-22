@@ -1,0 +1,168 @@
+openapi: 3.0.3
+info:
+  title: TaskFlow API
+  version: 1.0.0
+  description: >
+    API REST do TaskFlow para gerenciamento de tarefas/tickets internos.
+    Contrato da feature 001-task-management. Erros seguem o formato
+    { "error": { "code", "message" } }.
+servers:
+  - url: http://localhost:3000
+    description: Servidor local de desenvolvimento
+
+paths:
+  /api/tasks:
+    get:
+      summary: Lista tarefas (com filtros combináveis)
+      operationId: listTasks
+      parameters:
+        - in: query
+          name: status
+          schema: { $ref: '#/components/schemas/Status' }
+          description: Filtra por status.
+        - in: query
+          name: priority
+          schema: { $ref: '#/components/schemas/Priority' }
+          description: Filtra por prioridade.
+        - in: query
+          name: assignee
+          schema: { type: string }
+          description: Filtra por responsável (igualdade exata).
+      responses:
+        '200':
+          description: Lista de tarefas (pode ser vazia).
+          content:
+            application/json:
+              schema:
+                type: array
+                items: { $ref: '#/components/schemas/Task' }
+    post:
+      summary: Cria uma tarefa
+      operationId: createTask
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/TaskCreate' }
+      responses:
+        '201':
+          description: Tarefa criada.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Task' }
+        '400':
+          description: Título ausente/vazio.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Error' }
+        '422':
+          description: status ou priority com valor inválido.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Error' }
+
+  /api/tasks/{id}:
+    parameters:
+      - in: path
+        name: id
+        required: true
+        schema: { type: string }
+    get:
+      summary: Consulta uma tarefa por id
+      operationId: getTask
+      responses:
+        '200':
+          description: Tarefa encontrada.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Task' }
+        '404':
+          description: Tarefa não encontrada.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Error' }
+    patch:
+      summary: Atualiza parcialmente uma tarefa
+      operationId: updateTask
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/TaskUpdate' }
+      responses:
+        '200':
+          description: Tarefa atualizada.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Task' }
+        '404':
+          description: Tarefa não encontrada.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Error' }
+        '422':
+          description: status ou priority com valor inválido.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Error' }
+    delete:
+      summary: Remove uma tarefa
+      operationId: deleteTask
+      responses:
+        '204':
+          description: Removida com sucesso (sem corpo).
+        '404':
+          description: Tarefa não encontrada.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Error' }
+
+components:
+  schemas:
+    Status:
+      type: string
+      enum: [aberta, em andamento, concluída]
+    Priority:
+      type: string
+      enum: [baixa, média, alta]
+    Task:
+      type: object
+      required: [id, title, description, status, priority, assignee, createdAt, updatedAt]
+      properties:
+        id: { type: string, description: UUID gerado pelo sistema }
+        title: { type: string, maxLength: 200 }
+        description: { type: string, maxLength: 2000 }
+        status: { $ref: '#/components/schemas/Status' }
+        priority: { $ref: '#/components/schemas/Priority' }
+        assignee: { type: string }
+        createdAt: { type: string, format: date-time }
+        updatedAt: { type: string, format: date-time }
+    TaskCreate:
+      type: object
+      required: [title]
+      properties:
+        title: { type: string, maxLength: 200 }
+        description: { type: string, maxLength: 2000 }
+        priority: { $ref: '#/components/schemas/Priority' }
+        assignee: { type: string }
+    TaskUpdate:
+      type: object
+      description: Patch parcial — apenas os campos enviados são alterados.
+      properties:
+        title: { type: string, maxLength: 200 }
+        description: { type: string, maxLength: 2000 }
+        status: { $ref: '#/components/schemas/Status' }
+        priority: { $ref: '#/components/schemas/Priority' }
+        assignee: { type: string }
+    Error:
+      type: object
+      required: [error]
+      properties:
+        error:
+          type: object
+          required: [code, message]
+          properties:
+            code:
+              type: string
+              enum: [VALIDATION_ERROR, INVALID_STATUS, INVALID_PRIORITY, NOT_FOUND]
+            message: { type: string }
