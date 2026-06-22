@@ -1,0 +1,27 @@
+# Dependencies
+node_modules/
+
+# Build / runtime artifacts
+dist/
+build/
+coverage/
+*.log
+
+# Local data store (persistência simples do TaskFlow)
+data/*.json
+!data/.gitkeep
+
+# Env / secrets (nunca versionar — Constituição, Restrições Técnicas)
+.env
+.env.*
+!.env.example
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Agent credentials (aviso do spec-kit init)
+.claude/settings.local.json
+.claude/.credentials*
