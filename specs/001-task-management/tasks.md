@@ -8,6 +8,8 @@ description: "Task list — Gerenciamento de Tarefas/Tickets (TaskFlow MVP)"
 
 **Prerequisites**: plan.md, spec.md, research.md, data-model.md, contracts/openapi.yaml
 
+**Status**: ✅ TODAS as 28 tarefas implementadas e validadas (14/14 testes passando + smoke test).
+
 **Tests**: INCLUÍDOS — a Constituição (Princípio III) torna testes automatizados não-negociáveis.
 
 **Organization**: Tarefas agrupadas por user story para implementação/teste independentes.
@@ -28,9 +30,9 @@ Projeto Node único na raiz: `src/`, `public/`, `tests/`, `data/` (ver plan.md �
 
 **Purpose**: Inicialização do projeto e estrutura base
 
-- [ ] T001 Criar a estrutura de diretórios conforme plan.md: `src/domain/`, `src/repository/`, `src/services/`, `src/api/`, `public/`, `tests/unit/`, `tests/integration/`, `data/`
-- [ ] T002 Inicializar `package.json` na raiz (ESM `"type":"module"`, scripts `start`=`node src/server.js` e `test`=`node --test`, `engines.node` >= 20) e instalar Express
-- [ ] T003 [P] Criar `data/.gitkeep` e confirmar que `data/*.json` está ignorado no `.gitignore`
+- [x] T001 Criar a estrutura de diretórios conforme plan.md: `src/domain/`, `src/repository/`, `src/services/`, `src/api/`, `public/`, `tests/unit/`, `tests/integration/`, `data/`
+- [x] T002 Inicializar `package.json` na raiz (ESM `"type":"module"`, scripts `start`=`node src/server.js` e `test`=`node --test`, `engines.node` >= 20) e instalar Express
+- [x] T003 [P] Criar `data/.gitkeep` e confirmar que `data/*.json` está ignorado no `.gitignore`
 
 ---
 
@@ -40,11 +42,11 @@ Projeto Node único na raiz: `src/`, `public/`, `tests/`, `data/` (ver plan.md �
 
 **⚠️ CRITICAL**: Nenhuma user story começa antes desta fase concluída
 
-- [ ] T004 Implementar a entidade e validação da Task em `src/domain/task.js`: enums de status (`aberta`/`em andamento`/`concluída`) e prioridade (`baixa`/`média`/`alta`), defaults (status=`aberta`, priority=`média`), validação de `title` não vazio, e helpers `createTask(input)` / `applyUpdate(task, patch)` que setam `id`, `createdAt`, `updatedAt`
-- [ ] T005 [P] Implementar erros padronizados em `src/api/errors.js`: classe `DomainError` com `code`, mapa `code → HTTP` (`VALIDATION_ERROR`→400, `INVALID_STATUS`/`INVALID_PRIORITY`→422, `NOT_FOUND`→404) e serialização `{ "error": { "code", "message" } }`
-- [ ] T006 [P] Implementar logger estruturado (JSON) em `src/api/logger.js` para eventos (create/update/delete) e erros
-- [ ] T007 Implementar repositório JSON em `src/repository/jsonTaskRepository.js` (`readAll`, `insert`, `findById`, `update`, `delete`) com leitura/escrita atômica em `data/tasks.json` (depende de T004)
-- [ ] T008 Montar app base em `src/app.js` (`express.json()`, servir estático `public/`, montar `src/api/router.js` em `/api/tasks`, middleware de erro usando `errors.js`) + entrypoint `src/server.js` (porta via `PORT`, default 3000) + `src/api/router.js` com `express.Router()` vazio (depende de T005, T006)
+- [x] T004 Implementar a entidade e validação da Task em `src/domain/task.js`: enums de status (`aberta`/`em andamento`/`concluída`) e prioridade (`baixa`/`média`/`alta`), defaults (status=`aberta`, priority=`média`), validação de `title` não vazio, e helpers `createTask(input)` / `applyUpdate(task, patch)` que setam `id`, `createdAt`, `updatedAt`
+- [x] T005 [P] Implementar erros padronizados em `src/api/errors.js`: classe `DomainError` com `code`, mapa `code → HTTP` (`VALIDATION_ERROR`→400, `INVALID_STATUS`/`INVALID_PRIORITY`→422, `NOT_FOUND`→404) e serialização `{ "error": { "code", "message" } }`
+- [x] T006 [P] Implementar logger estruturado (JSON) em `src/api/logger.js` para eventos (create/update/delete) e erros
+- [x] T007 Implementar repositório JSON em `src/repository/jsonTaskRepository.js` (`readAll`, `insert`, `findById`, `update`, `delete`) com leitura/escrita atômica em `data/tasks.json` (depende de T004)
+- [x] T008 Montar app base em `src/app.js` (`express.json()`, servir estático `public/`, montar `src/api/router.js` em `/api/tasks`, middleware de erro usando `errors.js`) + entrypoint `src/server.js` (porta via `PORT`, default 3000) + `src/api/router.js` com `express.Router()` vazio (depende de T005, T006)
 
 **Checkpoint**: Fundação pronta — user stories podem começar
 
@@ -58,15 +60,15 @@ Projeto Node único na raiz: `src/`, `public/`, `tests/`, `data/` (ver plan.md �
 
 ### Tests for User Story 1 ⚠️ (escrever primeiro, devem FALHAR antes da implementação)
 
-- [ ] T009 [P] [US1] Teste de integração em `tests/integration/api.test.js`: `POST /api/tasks` → 201 (status=`aberta`, `id`/`createdAt` presentes), `GET /api/tasks` lista a criada, `GET /api/tasks/:id` retorna a tarefa, `POST` sem título → 400 `VALIDATION_ERROR`
-- [ ] T010 [P] [US1] Teste unitário do serviço em `tests/unit/taskService.test.js`: `create` aplica defaults e timestamps; `list` retorna itens; `getById` inexistente lança `NOT_FOUND`
+- [x] T009 [P] [US1] Teste de integração em `tests/integration/api.test.js`: `POST /api/tasks` → 201 (status=`aberta`, `id`/`createdAt` presentes), `GET /api/tasks` lista a criada, `GET /api/tasks/:id` retorna a tarefa, `POST` sem título → 400 `VALIDATION_ERROR`
+- [x] T010 [P] [US1] Teste unitário do serviço em `tests/unit/taskService.test.js`: `create` aplica defaults e timestamps; `list` retorna itens; `getById` inexistente lança `NOT_FOUND`
 
 ### Implementation for User Story 1
 
-- [ ] T011 [US1] Implementar `create`, `list` e `getById` em `src/services/taskService.js` (usa `domain/task.js` + repositório) (depende de T004, T007)
-- [ ] T012 [US1] Adicionar rotas `POST /api/tasks`, `GET /api/tasks`, `GET /api/tasks/:id` em `src/api/router.js` (depende de T011, T005)
-- [ ] T013 [US1] Adicionar log estruturado na criação de tarefa em `src/services/taskService.js` (Princípio V)
-- [ ] T014 [P] [US1] UI básica de criar e listar tarefas em `public/index.html`, `public/app.js`, `public/styles.css`
+- [x] T011 [US1] Implementar `create`, `list` e `getById` em `src/services/taskService.js` (usa `domain/task.js` + repositório) (depende de T004, T007)
+- [x] T012 [US1] Adicionar rotas `POST /api/tasks`, `GET /api/tasks`, `GET /api/tasks/:id` em `src/api/router.js` (depende de T011, T005)
+- [x] T013 [US1] Adicionar log estruturado na criação de tarefa em `src/services/taskService.js` (Princípio V)
+- [x] T014 [P] [US1] UI básica de criar e listar tarefas em `public/index.html`, `public/app.js`, `public/styles.css`
 
 **Checkpoint**: US1 totalmente funcional e testável de forma independente (MVP entregável)
 
@@ -80,14 +82,14 @@ Projeto Node único na raiz: `src/`, `public/`, `tests/`, `data/` (ver plan.md �
 
 ### Tests for User Story 2 ⚠️
 
-- [ ] T015 [P] [US2] Teste de integração em `tests/integration/api.test.js`: `PATCH /api/tasks/:id` muda status e `updatedAt`; `DELETE /api/tasks/:id` → 204; `PATCH`/`DELETE` id inexistente → 404 `NOT_FOUND`; status inválido → 422
-- [ ] T016 [P] [US2] Teste unitário em `tests/unit/taskService.test.js` para `update` (patch parcial, `updatedAt` recalculado) e `remove`
+- [x] T015 [P] [US2] Teste de integração em `tests/integration/api.test.js`: `PATCH /api/tasks/:id` muda status e `updatedAt`; `DELETE /api/tasks/:id` → 204; `PATCH`/`DELETE` id inexistente → 404 `NOT_FOUND`; status inválido → 422
+- [x] T016 [P] [US2] Teste unitário em `tests/unit/taskService.test.js` para `update` (patch parcial, `updatedAt` recalculado) e `remove`
 
 ### Implementation for User Story 2
 
-- [ ] T017 [US2] Implementar `update` (patch parcial, valida enums, recalcula `updatedAt`, `NOT_FOUND`) e `remove` em `src/services/taskService.js` (depende de T011)
-- [ ] T018 [US2] Adicionar rotas `PATCH /api/tasks/:id` e `DELETE /api/tasks/:id` em `src/api/router.js` (depende de T017)
-- [ ] T019 [P] [US2] UI para editar/concluir e remover tarefa em `public/index.html`, `public/app.js`
+- [x] T017 [US2] Implementar `update` (patch parcial, valida enums, recalcula `updatedAt`, `NOT_FOUND`) e `remove` em `src/services/taskService.js` (depende de T011)
+- [x] T018 [US2] Adicionar rotas `PATCH /api/tasks/:id` e `DELETE /api/tasks/:id` em `src/api/router.js` (depende de T017)
+- [x] T019 [P] [US2] UI para editar/concluir e remover tarefa em `public/index.html`, `public/app.js`
 
 **Checkpoint**: US1 e US2 funcionam de forma independente
 
@@ -101,14 +103,14 @@ Projeto Node único na raiz: `src/`, `public/`, `tests/`, `data/` (ver plan.md �
 
 ### Tests for User Story 3 ⚠️
 
-- [ ] T020 [P] [US3] Teste de integração em `tests/integration/api.test.js`: `GET /api/tasks?status=...`, `?assignee=...&priority=...` combinados, e filtro sem resultados → `[]`
-- [ ] T021 [P] [US3] Teste unitário de filtro em `tests/unit/taskService.test.js`
+- [x] T020 [P] [US3] Teste de integração em `tests/integration/api.test.js`: `GET /api/tasks?status=...`, `?assignee=...&priority=...` combinados, e filtro sem resultados → `[]`
+- [x] T021 [P] [US3] Teste unitário de filtro em `tests/unit/taskService.test.js`
 
 ### Implementation for User Story 3
 
-- [ ] T022 [US3] Implementar filtros combináveis (status, priority, assignee) em `list` de `src/services/taskService.js` (depende de T011)
-- [ ] T023 [US3] Suportar query params de filtro na rota `GET /api/tasks` em `src/api/router.js` (depende de T022)
-- [ ] T024 [P] [US3] Controles de filtro na UI em `public/index.html`, `public/app.js`
+- [x] T022 [US3] Implementar filtros combináveis (status, priority, assignee) em `list` de `src/services/taskService.js` (depende de T011)
+- [x] T023 [US3] Suportar query params de filtro na rota `GET /api/tasks` em `src/api/router.js` (depende de T022)
+- [x] T024 [P] [US3] Controles de filtro na UI em `public/index.html`, `public/app.js`
 
 **Checkpoint**: Todas as user stories funcionando de forma independente
 
@@ -118,10 +120,10 @@ Projeto Node único na raiz: `src/`, `public/`, `tests/`, `data/` (ver plan.md �
 
 **Purpose**: Melhorias que afetam várias stories
 
-- [ ] T025 [P] Escrever `README.md` na raiz (visão geral, como rodar/testar, links para `specs/001-task-management/`)
-- [ ] T026 [P] Validar performance de listagem/filtros com ~1.000 tarefas (SC-002) via teste/medição em `tests/`
-- [ ] T027 Executar `specs/001-task-management/quickstart.md` ponta a ponta e corrigir divergências
-- [ ] T028 [P] Revisão final: formato de erro consistente e logs em todas as operações (Princípios II e V)
+- [x] T025 [P] Escrever `README.md` na raiz (visão geral, como rodar/testar, links para `specs/001-task-management/`)
+- [x] T026 [P] Validar performance de listagem/filtros com ~1.000 tarefas (SC-002) via teste/medição em `tests/`
+- [x] T027 Executar `specs/001-task-management/quickstart.md` ponta a ponta e corrigir divergências
+- [x] T028 [P] Revisão final: formato de erro consistente e logs em todas as operações (Princípios II e V)
 
 ---
 

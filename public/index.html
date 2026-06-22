@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TaskFlow — Tarefas/Tickets</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header>
+    <h1>TaskFlow</h1>
+    <p>Gerenciador interno de tarefas/tickets</p>
+  </header>
+
+  <main>
+    <section class="card">
+      <h2>Nova tarefa</h2>
+      <form id="create-form">
+        <div class="row">
+          <label>Título*
+            <input type="text" id="title" required maxlength="200" placeholder="Ex.: Trocar notebook da Ana" />
+          </label>
+          <label>Responsável
+            <input type="text" id="assignee" placeholder="Ex.: Ana" />
+          </label>
+          <label>Prioridade
+            <select id="priority">
+              <option value="baixa">baixa</option>
+              <option value="média" selected>média</option>
+              <option value="alta">alta</option>
+            </select>
+          </label>
+        </div>
+        <label>Descrição
+          <textarea id="description" rows="2" maxlength="2000" placeholder="Detalhes (opcional)"></textarea>
+        </label>
+        <button type="submit">Criar tarefa</button>
+        <span id="create-msg" class="msg"></span>
+      </form>
+    </section>
+
+    <section class="card">
+      <h2>Filtros</h2>
+      <div class="row">
+        <label>Status
+          <select id="f-status">
+            <option value="">(todos)</option>
+            <option value="aberta">aberta</option>
+            <option value="em andamento">em andamento</option>
+            <option value="concluída">concluída</option>
+          </select>
+        </label>
+        <label>Prioridade
+          <select id="f-priority">
+            <option value="">(todas)</option>
+            <option value="baixa">baixa</option>
+            <option value="média">média</option>
+            <option value="alta">alta</option>
+          </select>
+        </label>
+        <label>Responsável
+          <input type="text" id="f-assignee" placeholder="filtrar por responsável" />
+        </label>
+        <button id="apply-filters" type="button">Aplicar</button>
+        <button id="clear-filters" type="button" class="secondary">Limpar</button>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Tarefas (<span id="count">0</span>)</h2>
+      <div id="list"></div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
