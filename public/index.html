@@ -7,8 +7,6 @@
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <div class="bg-glow"></div>
-
   <header class="topbar">
     <div class="brand">
       <span class="logo" aria-hidden="true">
@@ -26,25 +24,30 @@
   </header>
 
   <main>
-    <!-- Cards de resumo -->
-    <section class="stats" id="stats">
+    <!-- Resumo -->
+    <section class="stats">
       <div class="stat" data-key="total">
-        <span class="stat-num" id="stat-total">0</span>
-        <span class="stat-label">Total</span>
+        <span class="stat-ico">📋</span>
+        <div><span class="stat-num" id="stat-total">0</span><span class="stat-label">Total</span></div>
       </div>
-      <div class="stat accent-blue" data-key="aberta">
-        <span class="stat-num" id="stat-aberta">0</span>
-        <span class="stat-label">Abertas</span>
+      <div class="stat accent-blue">
+        <span class="stat-ico">📥</span>
+        <div><span class="stat-num" id="stat-aberta">0</span><span class="stat-label">Abertas</span></div>
       </div>
-      <div class="stat accent-amber" data-key="andamento">
-        <span class="stat-num" id="stat-andamento">0</span>
-        <span class="stat-label">Em andamento</span>
+      <div class="stat accent-amber">
+        <span class="stat-ico">⚙️</span>
+        <div><span class="stat-num" id="stat-andamento">0</span><span class="stat-label">Em andamento</span></div>
       </div>
-      <div class="stat accent-green" data-key="concluida">
-        <span class="stat-num" id="stat-concluida">0</span>
-        <span class="stat-label">Concluídas</span>
+      <div class="stat accent-green">
+        <span class="stat-ico">✅</span>
+        <div><span class="stat-num" id="stat-concluida">0</span><span class="stat-label">Concluídas</span></div>
       </div>
     </section>
+
+    <div class="progress-wrap">
+      <div class="progress"><div class="progress-fill" id="progress-fill"></div></div>
+      <span class="progress-label" id="progress-label">0% concluído</span>
+    </div>
 
     <!-- Nova tarefa -->
     <section class="card">
@@ -53,26 +56,24 @@
         Nova tarefa
       </h2>
       <form id="create-form">
-        <div class="grid-3">
-          <label class="field span-2">Título <span class="req">*</span>
-            <input type="text" id="title" required maxlength="200" placeholder="Ex.: Trocar notebook da Ana" />
-          </label>
-          <label class="field">Prioridade
-            <select id="priority">
-              <option value="baixa">🟢 baixa</option>
-              <option value="média" selected>🟡 média</option>
-              <option value="alta">🔴 alta</option>
-            </select>
-          </label>
-        </div>
-        <div class="grid-3">
-          <label class="field">Responsável
+        <label class="field">
+          <span class="cap">Título <i class="req">*</i></span>
+          <input type="text" id="title" required maxlength="200" placeholder="Ex.: Trocar notebook da Ana" />
+        </label>
+        <div class="cols-2">
+          <label class="field">
+            <span class="cap">Responsável</span>
             <input type="text" id="assignee" placeholder="Ex.: Ana" />
           </label>
-          <label class="field span-2">Descrição
-            <input type="text" id="description" maxlength="2000" placeholder="Detalhes (opcional)" />
+          <label class="field">
+            <span class="cap">Prioridade</span>
+            <div id="priority-mount"></div>
           </label>
         </div>
+        <label class="field">
+          <span class="cap">Descrição</span>
+          <input type="text" id="description" maxlength="2000" placeholder="Detalhes (opcional)" />
+        </label>
         <button type="submit" class="btn-primary">
           <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
           Criar tarefa
@@ -80,7 +81,7 @@
       </form>
     </section>
 
-    <!-- Toolbar de filtros -->
+    <!-- Filtros -->
     <section class="toolbar">
       <div class="segmented" id="f-status-group" role="tablist">
         <button class="seg active" data-status="">Todas</button>
@@ -89,12 +90,7 @@
         <button class="seg" data-status="concluída">Concluídas</button>
       </div>
       <div class="toolbar-right">
-        <select id="f-priority" class="mini">
-          <option value="">Prioridade: todas</option>
-          <option value="baixa">🟢 baixa</option>
-          <option value="média">🟡 média</option>
-          <option value="alta">🔴 alta</option>
-        </select>
+        <div id="f-priority-mount"></div>
         <div class="search">
           <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4-4"/></svg>
           <input type="text" id="f-assignee" placeholder="Filtrar por responsável" />
